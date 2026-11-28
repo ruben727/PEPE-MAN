@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67950030de9cd3c4fbbc71a4e47532c0, type: 3}
+  m_Name: BaseResiduos
+  m_EditorClassIdentifier: Assembly-CSharp::PepeMan.BaseResiduos
+  residuos:
+  - nombre: Botella de PET
+    categoria: 1
+    icono: {fileID: 21300000, guid: e072a815699fdb34f8735d5cbfce1fdf, type: 3}
+    consejo: El PET se enjuaga, se aplasta y se recicla.
+  - nombre: Lata de refresco
+    categoria: 1
+    icono: {fileID: 21300000, guid: a10a2ef6b9e026940879f462620dd96d, type: 3}
+    consejo: El aluminio se puede reciclar una y otra vez.
+  - nombre: "Peri\xF3dico"
+    categoria: 1
+    icono: {fileID: 21300000, guid: 5ec204dbdeb728e45b092465d31a9dac, type: 3}
+    consejo: El papel limpio y seco se recicla.
+  - nombre: "Caja de cart\xF3n"
+    categoria: 1
+    icono: {fileID: 21300000, guid: 5f9a56cdd55793e4fa5c784370caf28b, type: 3}
+    consejo: Desarma las cajas para que ocupen menos espacio.
+  - nombre: Frasco de vidrio
+    categoria: 1
+    icono: {fileID: 21300000, guid: 701a7a1d94cf3f943817167b2ed1ad43, type: 3}
+    consejo: El vidrio se recicla sin perder calidad.
+  - nombre: Servilleta usada
+    categoria: 2
+    icono: {fileID: 21300000, guid: 75ba3a46bffeb0d4b981e51633a0455a, type: 3}
+    consejo: El papel sucio con comida ya no se puede reciclar.
+  - nombre: Envoltura de papitas
+    categoria: 2
+    icono: {fileID: 21300000, guid: 100529e1d831179469f2b3244191a966, type: 3}
+    consejo: Las envolturas metalizadas casi nunca se reciclan.
+  - nombre: Unicel sucio
+    categoria: 2
+    icono: {fileID: 21300000, guid: 1cc3fb58135b5764f917ed3edc6d827e, type: 3}
+    consejo: El unicel con restos de comida no se recicla.
+  - nombre: "Pa\xF1al desechable"
+    categoria: 2
+    icono: {fileID: 21300000, guid: d4115bdc785a4574e81faef1988bfc2f, type: 3}
+    consejo: "Los pa\xF1ales usados van a no reciclables."
+  - nombre: Cepillo de dientes
+    categoria: 2
+    icono: {fileID: 21300000, guid: 693ece00dcad0154989b6c908b365b92, type: 3}
+    consejo: "Mezcla pl\xE1sticos y cerdas: no se recicla f\xE1cilmente."
+  - nombre: Chicle
+    categoria: 2
+    icono: {fileID: 21300000, guid: b6d5c167104dcf242a45e4661bd28131, type: 3}
+    consejo: "El chicle va a no reciclables... \xA1y nunca al suelo!"
+  - nombre: Pila
+    categoria: 3
+    icono: {fileID: 21300000, guid: 17107813eda50cc4da70cf0640520b1b, type: 3}
+    consejo: "Las pilas contaminan el agua: ll\xE9valas a un centro de acopio."
+  - nombre: Celular viejo
+    categoria: 3
+    icono: {fileID: 21300000, guid: a7fc9c23be7107245956b67505ec98d5, type: 3}
+    consejo: "Los electr\xF3nicos tienen metales t\xF3xicos: se llevan a reciclaje
+      especial."
+  - nombre: Foco ahorrador
+    categoria: 3
+    icono: {fileID: 21300000, guid: 6bda49ff558cea440a36489875d3147d, type: 3}
+    consejo: 'Los focos ahorradores tienen mercurio: son peligrosos.'
+  - nombre: Medicinas caducadas
+    categoria: 3
+    icono: {fileID: 21300000, guid: 314a713a54b195246a178bd6cced29fa, type: 3}
+    consejo: Las medicinas caducadas se entregan en farmacias con contenedor especial.
+  - nombre: Cable USB roto
+    categoria: 3
+    icono: {fileID: 21300000, guid: 069627620fd644b49b51763da83fcc58, type: 3}
+    consejo: "Los cables y cargadores son residuos electr\xF3nicos."
+  - nombre: "C\xE1scara de pl\xE1tano"
+    categoria: 0
+    icono: {fileID: 21300000, guid: 6c9a679bfea2fbe4bb9759652852fda4, type: 3}
+    consejo: "Las c\xE1scaras se convierten en composta para las plantas."
+  - nombre: "Coraz\xF3n de manzana"
+    categoria: 0
+    icono: {fileID: 21300000, guid: 8443e2af8fdc2294181cb8224b87ae97, type: 3}
+    consejo: "Los restos de fruta son org\xE1nicos."
+  - nombre: "Cascar\xF3n de huevo"
+    categoria: 0
+    icono: {fileID: 21300000, guid: d6155afc64c652b4895297131c3bee12, type: 3}
+    consejo: "El cascar\xF3n de huevo le da calcio a la composta."
+  - nombre: Hojas secas
+    categoria: 0
+    icono: {fileID: 21300000, guid: 41dd873faff1e8249aada116bea538bd, type: 3}
+    consejo: Las hojas secas son perfectas para la composta.
+  - nombre: "C\xE1scara de naranja"
+    categoria: 0
+    icono: {fileID: 21300000, guid: be4ce15199d46f84d8aec453df126b54, type: 3}
+    consejo: "Las c\xE1scaras de fruta son org\xE1nicas."
+  - nombre: Tortilla dura
+    categoria: 0
+    icono: {fileID: 21300000, guid: 9d8d77b9b489804428ff7ea0390c28c9, type: 3}
+    consejo: "Las sobras de comida van a org\xE1nicos."

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a7baad38dae63b439ef3c82eafdb9b8, type: 3}
+  m_Name: Nivel_5
+  m_EditorClassIdentifier: Assembly-CSharp::PepeMan.NivelConfig
+  titulo: "La f\xE1brica"
+  introduccion: "Una f\xE1brica cercana deja residuos por toda la colonia. Los animales
+    est\xE1n inquietos y la basura cae cada vez m\xE1s r\xE1pido."
+  casas: 12
+  categorias: 00000000010000000200000003000000
+  velocidadCaida: 5.9
+  residuosPorCasa: 5
+  zonasFragiles: 1
+  zonasPeligro: 1
+  tinte: {r: 0.95, g: 0.95, b: 0.82, a: 1}
