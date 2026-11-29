@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace PepeMan
 {
-    public enum EstadoJuego { MenuPrincipal, SeleccionNiveles, Intro, Llegada, Jugando, Minijuego, Pausa, NivelCompletado, GameOver, Victoria }
+    public enum EstadoJuego { MenuPrincipal, SeleccionNiveles, Intro, Llegada, Jugando, Minijuego, Pausa, NivelCompletado, GameOver, Victoria, Cinematica }
 
     /// <summary>
     /// Coordina el juego: menús, niveles, vidas, puntos, mandarinas, herramientas y pantallas.
@@ -71,6 +71,10 @@ namespace PepeMan
         public float distanciaCamion = 12f;
         public float duracionBajada = 0.5f;
 
+        [Header("Intro")]
+        [Tooltip("Muestra la cinemática (Pepe sube al camión y el convoy recorre la carretera) al abrir el juego")]
+        public bool mostrarIntro = true;
+
         [Header("Menú de niveles")]
         [Tooltip("Casillas del menú de niveles; las que no tienen NivelConfig salen con candado")]
         public int casillasDeNiveles = 20;
@@ -80,6 +84,11 @@ namespace PepeMan
         const string ClaveCalcetin = "pepeman_sock", ClaveRecord = "pepeman_highscore", ClaveEstrella = "pepeman_estrella_";
 
         readonly List<Enemigo> enemigos = new List<Enemigo>();
+        readonly List<GameObject> enemigosExtra = new List<GameObject>();
+        readonly Dictionary<Enemigo, Vector2> statsBase = new Dictionary<Enemigo, Vector2>();   // x = velocidad, y = radio
+        List<Enemigo>[] originalesPorNivel;
+        ConstructorColonia constructor;
+        string lugarActual = "";
         readonly List<GameObject> temporales = new List<GameObject>();
         readonly List<ZonaEspecial> zonas = new List<ZonaEspecial>();
 
@@ -105,7 +114,29 @@ namespace PepeMan
             calcetinGanado = PlayerPrefs.GetInt(ClaveCalcetin, 0) == 1;
             record = PlayerPrefs.GetInt(ClaveRecord, 0);
             posicionCamion = camion.position;
+
+            // Cada nivel arma su propia colonia; guardamos los animales originales de cada nivel
+            constructor = GetComponent<ConstructorColonia>();
+            if (constructor == null) constructor = gameObject.AddComponent<ConstructorColonia>();
+            constructor.Preparar(this);
+            originalesPorNivel = new List<Enemigo>[enemigosPorNivel.Length];
+            for (int i = 0; i < enemigosPorNivel.Length; i++)
+            {
+                originalesPorNivel[i] = new List<Enemigo>(enemigosPorNivel[i].GetComponentsInChildren<Enemigo>(true));
+                foreach (var e in originalesPorNivel[i]) statsBase[e] = new Vector2(e.velocidad, e.radioPersecucion);
+            }
+            if (ui.panelMenuPrincipal != null && ui.textoRecord != null)
+                SelectorDificultad.Crear(ui.panelMenuPrincipal.transform, ui.textoRecord.font);
+
             IrAlMenu();
+
+            if (mostrarIntro)
+            {
+                Estado = EstadoJuego.Cinematica;
+                var intro = GetComponent<IntroCinematica>();
+                if (intro == null) intro = gameObject.AddComponent<IntroCinematica>();
+                intro.Reproducir(this, IrAlMenu);
+            }
         }
 
         void AjustarCamara()
@@ -127,9 +158,11 @@ namespace PepeMan
         public void IrAlMenu()
         {
             LimpiarNivel();
+            QuitarAnimalesExtra();
             foreach (var g in enemigosPorNivel) g.SetActive(false);
             foreach (var b in botes) b.gameObject.SetActive(false);
             ActivarZonas(false, false);
+            if (constructor != null) posicionCamion = constructor.Restaurar();
             colonia.Tenir(Color.white);
             camion.position = posicionCamion;
             pepe.gameObject.SetActive(true);
@@ -198,6 +231,11 @@ namespace PepeMan
             nivelActual = indice;
             LimpiarNivel();
             var cfg = Cfg;
+
+            // Cada nivel es una colonia distinta (calles, casas, decoración y puntos de aparición)
+            var lugar = constructor.Construir(indice);
+            posicionCamion = lugar.camion;
+            lugarActual = lugar.nombre;
             colonia.Tenir(cfg.tinte);
 
             foreach (var b in botes)
@@ -208,10 +246,9 @@ namespace PepeMan
 
             for (int i = 0; i < enemigosPorNivel.Length; i++)
                 enemigosPorNivel[i].SetActive(i == indice);
-            enemigos.Clear();
-            if (indice < enemigosPorNivel.Length)
-                enemigos.AddRange(enemigosPorNivel[indice].GetComponentsInChildren<Enemigo>(true));
-            foreach (var e in enemigos) e.Reiniciar();
+            PrepararAnimales(indice, lugar);
+
+            minijuego.multiplicadorCaida = Dificultades.FactorCaida(Dificultades.Actual);
 
             ActivarZonas(cfg.zonasFragiles, cfg.zonasPeligro);
 
@@ -232,6 +269,68 @@ namespace PepeMan
 
             Estado = EstadoJuego.Intro;
             MostrarIntro();
+        }
+
+        /// <summary>
+        /// Elige cuántos animales tiene el nivel según la dificultad del menú (quita o clona animales),
+        /// los coloca en los puntos de aparición de la colonia y ajusta su velocidad y radio de persecución.
+        /// </summary>
+        void PrepararAnimales(int indice, ResultadoColonia lugar)
+        {
+            QuitarAnimalesExtra();
+            enemigos.Clear();
+            if (originalesPorNivel == null || indice >= originalesPorNivel.Length) return;
+
+            var dif = Dificultades.Actual;
+            var originales = originalesPorNivel[indice];
+            if (originales.Count == 0) return;
+            var basePorNivel = new int[originalesPorNivel.Length];
+            for (int i = 0; i < basePorNivel.Length; i++) basePorNivel[i] = originalesPorNivel[i].Count;
+            int cantidad = Dificultades.Cantidad(basePorNivel, indice, dif);
+
+            var fuentes = new List<Enemigo>();
+            if (cantidad <= originales.Count)
+            {
+                // Quitar animales repartiendo entre los tipos (perros y gatos)
+                var usados = new HashSet<Enemigo>();
+                for (int i = 0; i < cantidad; i++) usados.Add(originales[i * originales.Count / cantidad]);
+                foreach (var e in originales)
+                {
+                    e.gameObject.SetActive(usados.Contains(e));
+                    if (usados.Contains(e)) { enemigos.Add(e); fuentes.Add(e); }
+                }
+            }
+            else
+            {
+                foreach (var e in originales) { e.gameObject.SetActive(true); enemigos.Add(e); fuentes.Add(e); }
+                // Los extras se clonan empezando por los más peligrosos (los últimos de la lista)
+                for (int i = 0; enemigos.Count < cantidad; i++)
+                {
+                    var fuente = originales[originales.Count - 1 - (i % originales.Count)];
+                    var copia = Instantiate(fuente.gameObject, fuente.transform.parent);
+                    copia.name = fuente.name + " (extra)";
+                    enemigosExtra.Add(copia);
+                    enemigos.Add(copia.GetComponent<Enemigo>());
+                    fuentes.Add(fuente);
+                }
+            }
+
+            float fv = Dificultades.FactorVelocidad(dif), fr = Dificultades.FactorRadio(dif);
+            for (int i = 0; i < enemigos.Count; i++)
+            {
+                var e = enemigos[i];
+                var b = statsBase[fuentes[i]];
+                e.velocidad = Mathf.Min(b.x * fv, Mathf.Max(b.x, Dificultades.VelocidadTope));
+                e.radioPersecucion = b.y * fr;
+                if (lugar.apariciones.Count > 0) e.FijarInicio(lugar.apariciones[i % lugar.apariciones.Count]);
+                else e.Reiniciar();
+            }
+        }
+
+        void QuitarAnimalesExtra()
+        {
+            foreach (var g in enemigosExtra) if (g != null) Destroy(g);
+            enemigosExtra.Clear();
         }
 
         void ActivarZonas(bool fragiles, bool peligro)
@@ -348,7 +447,8 @@ namespace PepeMan
                     break;
             }
 
-            bool conHud = Estado != EstadoJuego.MenuPrincipal && Estado != EstadoJuego.SeleccionNiveles && Estado != EstadoJuego.Victoria;
+            bool conHud = Estado != EstadoJuego.MenuPrincipal && Estado != EstadoJuego.SeleccionNiveles && Estado != EstadoJuego.Victoria
+                          && Estado != EstadoJuego.Cinematica;
             if (conHud)
             {
                 ui.ActualizarCarga(carga, capacidadBote);
@@ -597,7 +697,9 @@ namespace PepeMan
                 cats += (i > 0 ? ", " : "") + Categorias.Nombre(cfg.categorias[i]) + " (" + minijuego.TeclaDe(cfg.categorias[i]) + ")";
             ui.OcultarTodo();
             ui.MostrarHud(false);
+            var dif = Dificultades.Actual;
             ui.panelIntro.Mostrar("Nivel " + (nivelActual + 1) + ": " + cfg.titulo,
+                "Lugar: " + lugarActual + "   ·   Dificultad: " + Dificultades.Nombre(dif) + " (" + enemigos.Count + " animales)\n\n" +
                 cfg.introduccion +
                 "\n\nObjetivo: limpia " + cfg.casas + " casas y gana " + cfg.casas + " mandarinas." +
                 "\nBotes: " + cats + "." +

@@ -40,6 +40,8 @@ namespace PepeMan
         [Header("Ajustes")]
         [Tooltip("Píxeles por segundo")]
         public float velocidadPepe = 520f;
+        [Tooltip("Lo ajusta la dificultad elegida en el menú (Bajo, Intermedio, Avanzado)")]
+        public float multiplicadorCaida = 1f;
         [Tooltip("Convierte la velocidad de caída del GDD (unidades/s) a píxeles por segundo")]
         public float pixelesPorUnidad = 22f;
         [Tooltip("Qué tan lejos (px) puede estar la basura del centro de Pepe y aun así atraparla")]
@@ -187,7 +189,7 @@ namespace PepeMan
                     espera = intervaloEntreResiduos;
                 }
 
-                float vel = cfg.velocidadCaida * pixelesPorUnidad;
+                float vel = cfg.velocidadCaida * multiplicadorCaida * pixelesPorUnidad;
                 for (int i = activos.Count - 1; i >= 0; i--)
                 {
                     var c = activos[i];

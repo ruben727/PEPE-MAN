@@ -59,6 +59,9 @@ namespace PepeMan.Herramientas
             new Vector2Int(1, 11), new Vector2Int(7, 1), new Vector2Int(7, 21), new Vector2Int(1, 6),
             new Vector2Int(1, 16), new Vector2Int(4, 11), new Vector2Int(13, 5), new Vector2Int(13, 17),
             new Vector2Int(7, 13),
+            // Extras para el Nivel 7 (más de 13 enemigos)
+            new Vector2Int(1, 3), new Vector2Int(1, 19), new Vector2Int(4, 5), new Vector2Int(4, 17),
+            new Vector2Int(7, 3), new Vector2Int(7, 17), new Vector2Int(13, 13),
         };
 
         // Monumentos históricos (zona frágil) y charcos tóxicos (zona de peligro): (fila, columna)
@@ -79,6 +82,7 @@ namespace PepeMan.Herramientas
             public int casas, residuos, bobtails, rottweilers, gatos;
             public Categoria[] categorias;
             public float caida, vBobtail = 3f, vRottweiler = 4f, vGato = 3.6f;
+            public float rBobtail = 5f, rRottweiler = 7f, rGato = 6f;
             public bool tranquilos, fragiles, peligro;
             public Color tinte = Color.white;
         }
@@ -111,10 +115,11 @@ namespace PepeMan.Herramientas
                     bobtails = 4, rottweilers = 4, gatos = 5, vBobtail = 4.2f, vRottweiler = 4.6f, vGato = 4.6f,
                     tinte = new Color(1f, 0.8f, 0.78f), fragiles = true, peligro = true,
                     intro = "¡Crisis ambiental! El barrio está lleno de basura y de animales hambrientos. El Calcetín Sucio será tu mejor aliado." },
-                new DatosNivel { titulo = "Parque Ecológico", casas = 13, categorias = c4, caida = 6.35f, residuos = 5,
-                    bobtails = 1, gatos = 1, vBobtail = 2.5f, vGato = 2.5f, tranquilos = true,
-                    tinte = new Color(0.85f, 1f, 0.88f),
-                    intro = "Gracias al trabajo de Pepe, la colonia se está convirtiendo en un Parque Ecológico. Los animales ya están tranquilos. Haz el último recorrido." },
+                new DatosNivel { titulo = "Parque Ecológico", casas = 13, categorias = c4, caida = 7.2f, residuos = 7,
+                    bobtails = 5, rottweilers = 9, gatos = 6, vBobtail = 5.0f, vRottweiler = 5.3f, vGato = 5.2f,
+                    rBobtail = 10f, rRottweiler = 12f, rGato = 10f,
+                    tinte = new Color(0.85f, 1f, 0.88f), fragiles = true, peligro = true,
+                    intro = "Para inaugurar el Parque Ecológico falta el último recorrido, pero todos los perros y gatos del barrio se juntaron y están furiosos. ¡Es la prueba final!" },
             };
         }
 
@@ -760,9 +765,9 @@ namespace PepeMan.Herramientas
                 grupos[n] = grupo;
 
                 var lista = new List<(GameObject prefab, string nombre, float vel, float radio, bool negro)>();
-                for (int i = 0; i < d.bobtails; i++) lista.Add((p.bobtail, "Perro Bobtail " + (i + 1), d.vBobtail, 5f, false));
-                for (int i = 0; i < d.rottweilers; i++) lista.Add((p.rottweiler, "Perro Rottweiler " + (i + 1), d.vRottweiler, 7f, false));
-                for (int i = 0; i < d.gatos; i++) lista.Add((p.gato, "Gato " + (i + 1), d.vGato, 6f, i % 2 == 1));
+                for (int i = 0; i < d.bobtails; i++) lista.Add((p.bobtail, "Perro Bobtail " + (i + 1), d.vBobtail, d.rBobtail, false));
+                for (int i = 0; i < d.rottweilers; i++) lista.Add((p.rottweiler, "Perro Rottweiler " + (i + 1), d.vRottweiler, d.rRottweiler, false));
+                for (int i = 0; i < d.gatos; i++) lista.Add((p.gato, "Gato " + (i + 1), d.vGato, d.rGato, i % 2 == 1));
 
                 for (int i = 0; i < lista.Count; i++)
                 {

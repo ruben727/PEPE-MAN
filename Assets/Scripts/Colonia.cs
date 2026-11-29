@@ -34,6 +34,13 @@ namespace PepeMan
                     solido[x, y] = obstaculos.HasTile(new Vector3Int(limites.xMin + x, limites.yMin + y, 0));
         }
 
+        /// <summary>Vuelve a leer los tiles (se usa cuando cada nivel arma su propia colonia).</summary>
+        public void Reconstruir()
+        {
+            solido = null;
+            Preparar();
+        }
+
         public bool Caminable(Vector2Int c)
         {
             Preparar();

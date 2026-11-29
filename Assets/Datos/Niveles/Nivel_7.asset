@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Nivel_7
   m_EditorClassIdentifier: Assembly-CSharp::PepeMan.NivelConfig
   titulo: "Parque Ecol\xF3gico"
-  introduccion: "Gracias al trabajo de Pepe, la colonia se est\xE1 convirtiendo en
-    un Parque Ecol\xF3gico. Los animales ya est\xE1n tranquilos. Haz el \xFAltimo
-    recorrido."
+  introduccion: "Para inaugurar el Parque Ecol\xF3gico falta el \xFAltimo recorrido,
+    pero todos los perros y gatos del barrio se juntaron y est\xE1n furiosos. \xA1Es
+    la prueba final!"
   casas: 13
   categorias: 00000000010000000200000003000000
-  velocidadCaida: 6.35
-  residuosPorCasa: 5
-  zonasFragiles: 0
-  zonasPeligro: 0
+  velocidadCaida: 7.2
+  residuosPorCasa: 7
+  zonasFragiles: 1
+  zonasPeligro: 1
   tinte: {r: 0.85, g: 1, b: 0.88, a: 1}

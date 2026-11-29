@@ -55,6 +55,14 @@ namespace PepeMan
             Despertar();
         }
 
+        /// <summary>Cambia el lugar donde aparece el animal (cada colonia tiene sus propios puntos).</summary>
+        public void FijarInicio(Vector3 posicion)
+        {
+            if (!listo) Awake();
+            posicionInicial = posicion;
+            Reiniciar();
+        }
+
         public void Distraer(float segundos, Sprite s)
         {
             if (dormido > 0f) return;
