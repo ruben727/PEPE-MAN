@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 4643659324390775220}
   - component: {fileID: 2859763154635707361}
   - component: {fileID: 3589085412249154078}
+  - component: {fileID: 8758095600530614228}
+  - component: {fileID: 6271895282377196843}
   m_Layer: 0
   m_Name: Gato
   m_TagString: Untagged
@@ -113,6 +115,42 @@ MonoBehaviour:
   colonia: {fileID: 0}
   icono: {fileID: 1126694298347543162}
   spriteDormido: {fileID: 21300000, guid: f69115c8ddd2fa04dbf36ae4cea01902, type: 3}
+--- !u!95 &8758095600530614228
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724779575535300349}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: ab4c9b04dfcf2ce4a8ab0af98bb73369, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6271895282377196843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724779575535300349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d30dddc49384e45b64f42feea2247e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PepeMan.AnimadorPersonaje
+  suavizado: 0.08
+  velocidadReferencia: 5
 --- !u!1 &8145253428358698445
 GameObject:
   m_ObjectHideFlags: 0

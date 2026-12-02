@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 6709384644077604300}
   - component: {fileID: 8005664149489243586}
   - component: {fileID: 8424321112118545046}
+  - component: {fileID: 800453531309526168}
+  - component: {fileID: 6859275010110047437}
   m_Layer: 0
   m_Name: Perro_Bobtail
   m_TagString: Untagged
@@ -113,6 +115,42 @@ MonoBehaviour:
   colonia: {fileID: 0}
   icono: {fileID: 908043701940565432}
   spriteDormido: {fileID: 21300000, guid: f69115c8ddd2fa04dbf36ae4cea01902, type: 3}
+--- !u!95 &800453531309526168
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3048593857038740549}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 432c840d7c028a645b38b8424aca2c9d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6859275010110047437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3048593857038740549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d30dddc49384e45b64f42feea2247e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PepeMan.AnimadorPersonaje
+  suavizado: 0.08
+  velocidadReferencia: 5
 --- !u!1 &4627223591356736086
 GameObject:
   m_ObjectHideFlags: 0

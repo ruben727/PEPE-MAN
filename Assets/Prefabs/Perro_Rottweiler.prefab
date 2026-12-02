@@ -103,6 +103,8 @@ GameObject:
   - component: {fileID: 1282460317025066537}
   - component: {fileID: 5046876602897694475}
   - component: {fileID: 1511177122113774134}
+  - component: {fileID: 4687911836382400029}
+  - component: {fileID: 7201500630860784895}
   m_Layer: 0
   m_Name: Perro_Rottweiler
   m_TagString: Untagged
@@ -205,3 +207,39 @@ MonoBehaviour:
   colonia: {fileID: 0}
   icono: {fileID: 2781811608738419158}
   spriteDormido: {fileID: 21300000, guid: f69115c8ddd2fa04dbf36ae4cea01902, type: 3}
+--- !u!95 &4687911836382400029
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5261226624114622187}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 5bd24a200f0fe1d4d8cb2ee3825fed1d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7201500630860784895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5261226624114622187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d30dddc49384e45b64f42feea2247e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PepeMan.AnimadorPersonaje
+  suavizado: 0.08
+  velocidadReferencia: 5

@@ -503,6 +503,7 @@ namespace PepeMan
                 puntos += puntosPorVaciar;
                 carga = 0;
                 ui.Aviso("¡Pepe vació su bote en el camión de reciclaje! +" + puntosPorVaciar);
+                EventosJuego.BoteVaciado(puntoCamion);
                 sonido.Reproducir(sonido.inicio);
             }
 
@@ -584,6 +585,7 @@ namespace PepeMan
                 }
             }
             recarga = recargaCalcetin;
+            EventosJuego.Calcetin(pepe.transform.position);
             sonido.Reproducir(sonido.calcetin);
             ui.Aviso(n > 0 ? "¡Fuchi! " + n + (n == 1 ? " animal dormido" : " animales dormidos")
                            : "¡Fuchi! ...pero no había animales cerca");
@@ -595,6 +597,7 @@ namespace PepeMan
         void PerderVida(string mensaje)
         {
             vidas--;
+            EventosJuego.Golpe(pepe.transform.position);
             sonido.Reproducir(sonido.golpe);
             if (vidas <= 0)
             {
@@ -626,6 +629,7 @@ namespace PepeMan
         void CasaCompletada()
         {
             boteActual.MarcarLimpio();
+            EventosJuego.CasaLimpia(boteActual.transform.position);
             mandarinas++;
             puntos += minijuego.Puntos + puntosPorCasa;
             carga += Cfg.residuosPorCasa;
